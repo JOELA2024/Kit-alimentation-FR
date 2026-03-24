@@ -1,0 +1,1444 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kit Alimentation Thérapeutique Stabilisez votre glycémie en 7 jours</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Internal:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        heading: ['Outfit', 'sans-serif'],
+                        sans: ['Outfit', 'sans-serif'],
+                        body: ['Outfit', 'sans-serif'],
+                    },
+                    colors: {
+                        forest: {
+                            DEFAULT: '#143015',
+                            dark: '#0a1d0b',
+                            light: '#1e4a1f',
+                            accent: '#2d6d2f',
+                            glow: 'rgba(45, 109, 47, 0.4)'
+                        },
+                        gold: {
+                            DEFAULT: '#D4AF37',
+                            light: '#f1d279',
+                            pale: '#faf3e0',
+                            gradient: 'linear-gradient(135deg, #D4AF37 0%, #B8860B 100%)'
+                        },
+                        cream: { DEFAULT: '#FCF8F3', dark: '#F2ECE4' },
+                        slate: { 900: '#0B0F13', 800: '#161C22', 700: '#232B34' }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        *,
+        *::before,
+        *::after {
+            -webkit-font-smoothing: antialiased;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --forest: #143015;
+            --forest-dark: #0a1d0b;
+            --gold: #D4AF37;
+            --gold-light: #f1d279;
+            --cream: #FCF8F3;
+            --slate-900: #0B0F13;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: #fff;
+            color: var(--slate-900);
+            overflow-x: hidden;
+        }
+
+        /* ── Custom cursor ── */
+        .cursor-dot {
+            position: fixed;
+            width: 6px;
+            height: 6px;
+            background: var(--gold);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+            transform: translate(-50%, -50%);
+            transition: transform 0.1s;
+        }
+
+        .cursor-ring {
+            position: fixed;
+            width: 32px;
+            height: 32px;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9998;
+            transform: translate(-50%, -50%);
+            transition: transform 0.2s cubic-bezier(.23, 1, .32, 1), width 0.3s, height 0.3s;
+        }
+
+        /* ── Scroll reveal system ── */
+        [data-reveal] {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 1s cubic-bezier(.165, .84, .44, 1), transform 1s cubic-bezier(.165, .84, .44, 1);
+        }
+
+        [data-reveal="left"] {
+            transform: translateX(-30px);
+        }
+
+        [data-reveal="right"] {
+            transform: translateX(30px);
+        }
+
+        [data-reveal="scale"] {
+            transform: scale(0.95);
+        }
+
+        [data-reveal="fade"] {
+            transform: none;
+        }
+
+        [data-reveal].revealed {
+            opacity: 1;
+            transform: none;
+        }
+
+        /* ── Navbar ── */
+        .navbar {
+            position: fixed;
+            top: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            width: calc(100% - 3rem);
+            max-width: 64rem;
+            z-index: 1000;
+            background: rgba(10, 29, 11, 0.4);
+            backdrop-filter: blur(20px) saturate(180%);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 100px;
+            padding: 0.75rem 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        .navbar.scrolled {
+            top: 1rem;
+            background: rgba(10, 29, 11, 0.8);
+            border-color: rgba(212, 175, 55, 0.2);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .nav-link {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 13px;
+            font-weight: 500;
+            transition: all 0.3s;
+            padding: 0.5rem 1rem;
+            border-radius: 100px;
+        }
+
+        .nav-link:hover {
+            color: #fff;
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        /* ── Hero Refinements ── */
+        .mesh-glow {
+            position: absolute;
+            z-index: 0;
+            filter: blur(80px);
+            opacity: 0.4;
+            pointer-events: none;
+        }
+
+        /* ── Ultimate Modules ── */
+        .module-card {
+            background: #0B0F13;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 32px;
+            overflow: hidden;
+            position: relative;
+            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .module-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(212, 175, 55, 0.3);
+            box-shadow: 0 30px 60px -12px rgba(0, 0, 0, 0.5);
+        }
+
+        .module-thumb {
+            aspect-ratio: 16/9;
+            background: #161C22;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .module-glow {
+            position: absolute;
+            width: 150%;
+            height: 150%;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.15) 0%, transparent 70%);
+            z-index: 0;
+        }
+
+        /* ── Marquee ── */
+        .marquee-track {
+            display: flex;
+            animation: marquee 30s linear infinite;
+        }
+
+        @keyframes marquee {
+            from {
+                transform: translateX(0);
+            }
+
+            to {
+                transform: translateX(-50%);
+            }
+        }
+
+        /* ── Sections ── */
+        h1,
+        h2,
+        h3,
+        .font-heading {
+            letter-spacing: -0.04em;
+            line-height: 1.1;
+        }
+
+        .section-tag {
+            padding: 8px 16px;
+            background: rgba(20, 48, 21, 0.05);
+            border: 1px solid rgba(20, 48, 21, 0.1);
+            border-radius: 100px;
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--forest);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 2rem;
+        }
+
+        .section-tag.dark {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(255, 255, 255, 0.1);
+            color: var(--gold);
+        }
+
+        /* ── Cards ── */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 24px;
+            transition: all 0.4s cubic-bezier(.165, .84, .44, 1);
+        }
+
+        .glass-card:hover {
+            transform: translateY(-8px);
+            background: rgba(255, 255, 255, 0.04);
+            border-color: rgba(212, 175, 55, 0.3);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        /* ── Steps ── */
+        .step-circle {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: var(--forest);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.1rem;
+            position: relative;
+            z-index: 2;
+            box-shadow: 0 0 0 6px white, 0 8px 20px rgba(20, 48, 21, 0.15);
+        }
+
+        .step-card {
+            background: white;
+            border-radius: 24px;
+            padding: 28px;
+            border: 1px solid #f0f0f0;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+            transition: transform 0.3s;
+        }
+
+        /* ── Buttons ── */
+        .btn-expert {
+            position: relative;
+            z-index: 1;
+            overflow: hidden;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            padding: 18px 36px;
+            background: var(--forest);
+            color: white;
+            font-weight: 600;
+            font-size: 0.95rem;
+            border-radius: 100px;
+            transition: all 0.3s cubic-bezier(.165, .84, .44, 1);
+            box-shadow: 0 15px 35px rgba(20, 48, 21, 0.3);
+        }
+
+        .btn-expert:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 45px rgba(20, 48, 21, 0.45);
+            background: var(--forest-dark);
+        }
+
+        .btn-gold {
+            background: linear-gradient(135deg, #FFD700 0%, #D4AF37 100%);
+            color: var(--forest-dark) !important;
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.4);
+            border: none;
+        }
+
+        .btn-gold:hover {
+            transform: translateY(-4px) scale(1.05);
+            box-shadow: 0 15px 45px rgba(212, 175, 55, 0.6);
+            background: linear-gradient(135deg, #f1d279 0%, #D4AF37 100%);
+        }
+
+        .btn-pulse {
+            position: relative;
+        }
+
+        .btn-pulse::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 100px;
+            box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.7);
+            animation: btnPulse 2s infinite;
+            pointer-events: none;
+        }
+
+        @keyframes btnPulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.7);
+            }
+
+            70% {
+                box-shadow: 0 0 0 20px rgba(212, 175, 55, 0);
+            }
+
+            100% {
+                box-shadow: 0 0 0 0 rgba(212, 175, 55, 0);
+            }
+        }
+
+        /* ── Mesh Gradients ── */
+        .mesh-container {
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .mesh-blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(100px);
+            opacity: 0.12;
+            animation: meshMove 25s infinite alternate ease-in-out;
+        }
+
+        .blob-gold {
+            background: var(--gold);
+        }
+
+        .blob-forest {
+            background: var(--forest-light);
+        }
+
+        .blob-cream {
+            background: var(--gold-light);
+        }
+
+        @keyframes meshMove {
+            0% {
+                transform: translate(-10%, -10%) scale(1);
+            }
+
+            100% {
+                transform: translate(15%, 20%) scale(1.4);
+            }
+        }
+
+        /* ── Form Inputs ── */
+        .input-expert {
+            width: 100%;
+            padding: 16px 20px;
+            background: #F9FAFB;
+            border: 1.5px solid #E5E7EB;
+            border-radius: 16px;
+            color: var(--slate-900);
+            font-size: 0.95rem;
+            transition: all 0.2s;
+        }
+
+        .input-expert:focus {
+            background: white;
+            border-color: var(--forest);
+            box-shadow: 0 0 0 4px rgba(20, 48, 21, 0.08);
+            outline: none;
+        }
+
+        /* ── FAQ ── */
+        .faq-box {
+            border: 1px solid #F3F4F6;
+            border-radius: 20px;
+            margin-bottom: 12px;
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+
+        .faq-box.open {
+            border-color: var(--gold-light);
+            background: #FFFEFA;
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s cubic-bezier(0, 1, 0, 1);
+        }
+
+        .faq-box.open .faq-answer {
+            max-height: 1000px;
+            transition: max-height 1s ease-in-out;
+        }
+
+        .faq-box.open svg {
+            transform: rotate(45deg);
+        }
+
+        .faq-box svg {
+            transition: transform 0.3s;
+        }
+
+        /* ── Decorative ── */
+        .gold-line {
+            width: 40px;
+            height: 2px;
+            background: var(--gold);
+            display: inline-block;
+            vertical-align: middle;
+            margin-right: 12px;
+        }
+
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--forest), var(--gold), var(--gold-light));
+            z-index: 1000;
+            width: 0%;
+            transition: width 0.1s;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Cursor -->
+    <div class="cursor-dot" id="cursorDot"></div>
+    <div class="cursor-ring" id="cursorRing"></div>
+
+    <!-- Scroll progress -->
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    <!-- ════════════════════════════════════════════
+     NAVBAR
+════════════════════════════════════════════ -->
+    <nav class="navbar" id="navbar">
+        <div class="flex items-center gap-2">
+            <div
+                class="w-8 h-8 rounded-lg bg-gold flex items-center justify-center text-forest font-black tracking-tighter text-sm">
+                KT</div>
+            <span class="font-heading font-black text-white text-sm tracking-tight hidden sm:block">Kit
+                Thérapeutique</span>
+        </div>
+        <div class="hidden md:flex items-center gap-1">
+            <a href="#solution" class="nav-link">Pourquoi ?</a>
+            <a href="#kit" class="nav-link">Contenu</a>
+            <a href="#temoignages" class="nav-link">Témoignage</a>
+            <a href="#commande" class="nav-link">Prix</a>
+            <a href="#faq" class="nav-link">FAQ</a>
+        </div>
+        <a href="#commande"
+            class="btn-expert py-2 px-5 text-[12px] bg-white text-forest hover:bg-gold hover:text-white border-none shadow-none">Accéder
+            à 27€</a>
+    </nav>
+
+    <!-- ════════════════════════════════════════════
+     HERO
+════════════════════════════════════════════ -->
+    <section
+        class="hero-bg min-h-[80vh] flex flex-col items-center justify-center text-center relative px-6 py-20 overflow-hidden"
+        style="background: #0a1d0b;">
+        <div class="mesh-container">
+            <div class="mesh-blob blob-gold w-[600px] h-[600px] -top-[200px] -left-[200px] opacity-20"></div>
+            <div class="mesh-blob blob-forest w-[500px] h-[500px] -bottom-[100px] -right-[100px] opacity-30"
+                style="animation-delay: -7s;"></div>
+        </div>
+        <div class="grain"></div>
+        <div class="absolute inset-0 bg-radial-at-t from-gold/5 via-transparent to-transparent pointer-events-none">
+        </div>
+
+        <div class="relative z-10 max-w-6xl mx-auto w-full pt-20">
+            <div class="max-w-4xl mx-auto relative z-20">
+                <div data-reveal class="flex justify-center mb-6">
+                    <span
+                        class="px-4 py-1.5 rounded-full bg-gold/10 border border-gold/20 text-gold text-[10px] font-bold uppercase tracking-[0.2em] backdrop-blur-md">
+                        Approche Thérapeutique Scientifique
+                    </span>
+                </div>
+
+                <h1 data-reveal class="font-heading text-white mb-6"
+                    style="font-size:clamp(1.75rem,5vw,3.75rem);font-weight:800;letter-spacing:-0.03em;line-height:1.15;">
+                    Copiez exactement le système d'alimentation qui m'a permis <br class="hidden md:block">
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-gold via-yellow-200 to-gold">d'inverser le diabète</span> 
+                    <span class="text-white/80 whitespace-nowrap">en 4 semaines</span>
+                </h1>
+
+                <p data-reveal
+                    class="mb-8 text-white/40 font-medium mx-auto max-w-xl text-lg md:text-xl leading-relaxed">
+                    Même si vous êtes diabétique depuis plus de 10 ans <br class="hidden sm:block"> et que vous avez
+                    déjà tout essayé.
+                </p>
+
+                <div data-reveal class="relative inline-block">
+                    <div class="mesh-glow w-full h-full bg-gold top-0 left-0"></div>
+                    <a href="#commande" class="btn-expert btn-gold btn-pulse relative z-10 py-5 px-10 text-lg">
+                        Démarrer Maintenant
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.5">
+                            <path d="M5 12h14M12 5l7 7-7 7" />
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+    <!-- ════════════════════════════════════════════
+     DOULEUR — Le couteau dans la plaie
+════════════════════════════════════════════ -->
+    <section class="bg-[#0c1a0d] py-32 px-6 relative overflow-hidden">
+        <div class="absolute inset-0 opacity-10"
+            style="background: radial-gradient(circle at 0% 0%, var(--gold), transparent 40%);"></div>
+        <div class="max-w-3xl mx-auto relative z-10">
+            <div data-reveal class="mb-4">
+                <span class="gold-line"></span>
+                <span class="section-tag inline-block m-0">Ce que vous vivez</span>
+            </div>
+
+            <h2 data-reveal class="font-heading text-white mb-8"
+                style="font-size:clamp(2rem,6vw,4rem);font-weight:800;">
+                Le diabète n'est pas<br><span class="text-gold-light">une fatalité.</span>
+            </h2>
+
+            <div class="space-y-8 text-white/50 leading-relaxed max-w-2xl" style="font-size:1.05rem;">
+                <p data-reveal>Vous prenez vos médicaments tous les jours. Vous faites attention à ce que vous mangez.
+                    Vous évitez le sucre depuis des mois.</p>
+                <p data-reveal>Et pourtant… chaque matin, ce chiffre sur le glucomètre reste obstiné. Il ne bouge pas.
+                </p>
+                <p data-reveal class="text-white/30 italic">Alors ces pensées commencent à tourner en boucle :</p>
+            </div>
+
+            <div data-reveal class="mt-12 pl-8 border-l-2 border-gold/20 space-y-4">
+                <p class="text-gold-light/60 font-medium italic">« Est-ce que ça va rester comme ça pour toujours ? »
+                </p>
+                <p class="text-gold-light/60 font-medium italic">« Vais-je devoir prendre ces médicaments jusqu'à la fin
+                    de ma vie ? »</p>
+                <p class="text-gold-light/60 font-medium italic">« Mon corps ne peut plus changer ? »</p>
+            </div>
+
+            <p data-reveal class="mt-16 text-white/70 font-bold" style="font-size:1.1rem;">
+                Vous n'êtes pas seule. Et surtout, ce n'est pas votre faute.
+            </p>
+
+            <div data-reveal class="mt-16 flex justify-center">
+                <a href="#commande" class="btn-expert btn-gold btn-pulse">
+                    Je veux mon guide maintenant
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2.5">
+                        <path d="M5 12h14M12 5l7 7-7 7" />
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ════════════════════════════════════════════
+     AGITATION — Amplifier la douleur
+════════════════════════════════════════════ -->
+    <section class="py-32 px-6 bg-[#091209]">
+        <div class="max-w-3xl mx-auto">
+            <div data-reveal class="mb-4">
+                <span class="gold-line"></span>
+                <span class="section-tag inline-block m-0">Et si rien ne change</span>
+            </div>
+            <h2 data-reveal class="font-heading text-white text-center mb-8"
+                style="font-size:clamp(2rem,6vw,4rem);font-weight:800;">
+                Chaque jour compte pour<br><span class="text-gold-light">vos cellules.</span>
+            </h2>
+
+            <div class="grid gap-8">
+                <div data-reveal class="glass-card p-10 relative overflow-hidden group">
+                    <div
+                        class="absolute -right-4 -top-8 text-[10rem] font-bold text-white/[0.03] select-none group-hover:text-gold/[0.05] transition-colors">
+                        01</div>
+                    <p class="section-tag mb-4 opacity-50">La dépendance s'installe</p>
+                    <p class="text-white/50 text-base leading-relaxed max-w-xl">Chaque mois, vous dépensez en
+                        médicaments, consultations, analyses. Vous devenez entièrement dépendant d'un traitement qui,
+                        seul, ne résout pas la cause.</p>
+                </div>
+
+                <div data-reveal class="glass-card p-10 relative overflow-hidden group">
+                    <div
+                        class="absolute -right-4 -top-8 text-[10rem] font-bold text-white/[0.03] select-none group-hover:text-gold/[0.05] transition-colors">
+                        02</div>
+                    <span class="section-tag dark mb-4">Le cercle vicieux du stress</span>
+                    <p class="text-white/50 text-base leading-relaxed max-w-xl">Vous vérifiez le glucomètre. Le chiffre
+                        monte. Vous vous inquiétez davantage. Et cette anxiété elle-même fait monter la glycémie. Un
+                        combat silencieux contre vous-même.</p>
+                </div>
+
+                <div data-reveal class="glass-card p-10 relative overflow-hidden group">
+                    <div
+                        class="absolute -right-4 -top-8 text-[10rem] font-bold text-white/[0.03] select-none group-hover:text-gold/[0.05] transition-colors">
+                        03</div>
+                    <span class="section-tag dark mb-4">L'épuisement des organes</span>
+                    <p class="text-white/50 text-base leading-relaxed max-w-xl">Vous faites moins. Vous vivez moins. La
+                        glycémie élevée fatigue les organes en profondeur, jour après jour, sans que vous ne le sentiez.
+                    </p>
+                </div>
+            </div>
+
+            <div data-reveal class="mt-16 p-8 rounded-3xl bg-forest-accent/10 border border-forest-accent/20">
+                <p class="font-heading text-gold-light font-bold" style="font-size:1.15rem;line-height:1.6;">
+                    Le diabète de type 2 n'est pas une condamnation à vie.
+                    <span class="block text-white/60 font-medium text-base mt-2">C'est un dérèglement du corps qui peut
+                        être corrigé si on agit sur la bonne cause.</span>
+                </p>
+            </div>
+
+            <div data-reveal class="mt-16 flex justify-center">
+                <a href="#commande" class="btn-expert btn-gold btn-pulse">
+                    Je veux mon guide maintenant
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2.5">
+                        <path d="M5 12h14M12 5l7 7-7 7" />
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ════════════════════════════════════════════
+     SOLUTION — Le recadrage
+════════════════════════════════════════════ -->
+    <section class="py-32 px-6 bg-cream relative overflow-hidden">
+        <div class="mesh-container">
+            <div class="mesh-blob blob-forest w-[400px] h-[400px] -top-20 -right-20 opacity-[0.05]"></div>
+            <div class="mesh-blob blob-gold w-[300px] h-[300px] -bottom-20 -left-20 opacity-[0.05]"
+                style="animation-delay: -12s;"></div>
+        </div>
+        <div class="max-w-3xl mx-auto relative z-10">
+            <div data-reveal class="mb-4">
+                <span class="gold-line" style="background:var(--forest);"></span>
+                <span class="section-tag inline-block m-0" style="color:var(--forest);">La vraie cause</span>
+            </div>
+
+            <h2 data-reveal class="font-heading text-slate-900 mb-8"
+                style="font-size:clamp(2rem,6vw,4rem);font-weight:800;">
+                Pourquoi rien n'a<br><span class="text-forest/30">marché jusqu'ici.</span>
+            </h2>
+
+            <div data-reveal class="space-y-6 text-slate-900/70 leading-relaxed" style="font-size:1.05rem;">
+                <p>Votre corps a son propre rythme. Une horloge biologique interne, précise et naturelle, qui détermine
+                    quand il est prêt à absorber le glucose, et quand il ne l'est pas.</p>
+                <p>Le matin, votre foie produit naturellement du glucose sous l'effet du cortisol. C'est automatique,
+                    même si vous n'avez rien mangé. Si vous prenez votre repas principal à ce moment-là, votre glycémie
+                    monte en flèche.</p>
+                <p>L'après-midi et le soir, c'est l'inverse : votre corps est prêt. Il attend. Il peut gérer.</p>
+            </div>
+
+            <div data-reveal
+                class="mt-12 p-10 rounded-[32px] bg-white border border-forest/10 shadow-xl shadow-forest/5 relative overflow-hidden group">
+                <div
+                    class="absolute right-0 top-0 w-32 h-32 bg-forest/5 rounded-full -mr-16 -mt-16 transition-transform group-hover:scale-150">
+                </div>
+                <p class="font-heading text-forest font-bold mb-4" style="font-size:1.25rem;">
+                    "Manger les bons aliments au bon moment."
+                </p>
+                <p class="text-slate-900/60 leading-relaxed">
+                    C'est ça, l'<strong>Alimentation Thérapeutique</strong>.<br>
+                    Pas un régime. Pas une liste de choses à éviter. Juste le respect du cycle naturel de votre corps.
+                </p>
+            </div>
+
+            <div data-reveal class="mt-16 flex justify-center">
+                <a href="#commande" class="btn-expert btn-pulse">
+                    Je veux mon guide maintenant
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2.5">
+                        <path d="M5 12h14M12 5l7 7-7 7" />
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ════════════════════════════════════════════
+     BÉNÉFICES
+════════════════════════════════════════════ -->
+    <section class="py-32 px-6 bg-white">
+        <div class="max-w-3xl mx-auto">
+            <div data-reveal class="mb-2">
+                <span class="section-tag">Votre Transformation</span>
+            </div>
+            <h2 data-reveal class="font-heading text-slate-900 mb-12"
+                style="font-size:clamp(2rem,6vw,4rem);font-weight:800;max-width:20ch;">
+                Ce que vous allez<br><span class="text-forest/30">enfin vivre.</span>
+            </h2>
+
+            <!-- Desktop Benefits Grid -->
+            <div class="hidden md:grid grid-cols-2 gap-6 mb-16">
+                <!-- Benefice 1: Elevated card -->
+                <div data-reveal
+                    class="glass-card bg-white p-10 border-slate-100 shadow-xl shadow-slate-200/50 flex flex-col items-start gap-8">
+                    <div class="w-16 h-16 rounded-2xl bg-forest/5 flex items-center justify-center text-forest">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.5">
+                            <polyline points="20 6 9 17 4 12" />
+                        </svg>
+                    </div>
+                    <div>
+                        <h3 class="font-heading font-bold text-slate-900 text-2xl mb-4">Liberté Durable</h3>
+                        <p class="text-slate-900/50 text-lg leading-relaxed">Votre glycémie se stabilise progressivement
+                            et durablement. Ce n'est plus une bataille quotidienne.</p>
+                    </div>
+                </div>
+
+                <!-- Benefice 2 -->
+                <div data-reveal
+                    class="glass-card bg-white p-10 border-slate-100 shadow-xl shadow-slate-200/50 flex flex-col items-start gap-8"
+                    style="animation-delay: 0.2s;">
+                    <div class="w-16 h-16 rounded-2xl bg-forest/5 flex items-center justify-center text-forest">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.5">
+                            <polyline points="20 6 9 17 4 12" />
+                        </svg>
+                    </div>
+                    <div>
+                        <h3 class="font-heading font-bold text-slate-900 text-2xl mb-4">Autonomie Médicale</h3>
+                        <p class="text-slate-900/50 text-lg leading-relaxed">Réduisez peu à peu votre dépendance aux
+                            médicaments, en accord avec votre médecin.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mobile Benefits List -->
+            <div class="grid gap-6 md:hidden">
+                <div data-reveal class="flex items-start gap-6 p-6 rounded-2xl hover:bg-forest/5 transition-colors">
+                    <div
+                        class="w-12 h-12 rounded-full bg-forest text-white flex items-center justify-center flex-shrink-0 shadow-lg shadow-forest/20">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="3">
+                            <polyline points="20 6 9 17 4 12" />
+                        </svg>
+                    </div>
+                    <div>
+                        <h3 class="font-heading font-bold text-slate-900 mb-2">Liberté Durable</h3>
+                        <p class="text-slate-900/50 text-base leading-relaxed">Votre glycémie se stabilise
+                            progressivement et durablement. Ce n'est plus une bataille quotidienne.</p>
+                    </div>
+                </div>
+
+                <div data-reveal class="flex items-start gap-6 p-6 rounded-2xl hover:bg-forest/5 transition-colors">
+                    <div
+                        class="w-12 h-12 rounded-full bg-forest text-white flex items-center justify-center flex-shrink-0 shadow-lg shadow-forest/20">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="3">
+                            <polyline points="20 6 9 17 4 12" />
+                        </svg>
+                    </div>
+                    <div>
+                        <h3 class="font-heading font-bold text-slate-900 mb-2">Autonomie Médicale</h3>
+                        <p class="text-slate-900/50 text-base leading-relaxed">Réduisez peu à peu votre dépendance aux
+                            médicaments, en accord avec votre médecin et vos résultats concrets.</p>
+                    </div>
+                </div>
+
+                <div data-reveal class="flex items-start gap-6 p-6 rounded-2xl hover:bg-forest/5 transition-colors">
+                    <div
+                        class="w-12 h-12 rounded-full bg-forest text-white flex items-center justify-center flex-shrink-0 shadow-lg shadow-forest/20">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="3">
+                            <polyline points="20 6 9 17 4 12" />
+                        </svg>
+                    </div>
+                    <div>
+                        <h3 class="font-heading font-bold text-slate-900 mb-2">Zéro Contrainte</h3>
+                        <p class="text-slate-900/50 text-base leading-relaxed">Pas de sport imposé. Pas de comptage de
+                            calories. Juste un rythme à adopter pour vivre pleinement.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div data-reveal class="mt-16 p-8 rounded-3xl bg-forest/5 border-l-4 border-forest italic text-slate-900/70"
+                style="font-size:1.1rem; line-height:1.8;">
+                "Ce kit n'est pas un régime. Aucun aliment interdit à vie. Juste le fonctionnement naturel de votre
+                corps, enfin respecté."
+            </div>
+
+            <div data-reveal class="mt-16 flex justify-center">
+                <a href="#commande" class="btn-expert btn-pulse">
+                    Je veux mon guide maintenant
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2.5">
+                        <path d="M5 12h14M12 5l7 7-7 7" />
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ════════════════════════════════════════════
+     CONTENU DU KIT
+════════════════════════════════════════════ -->
+    <section id="kit" class="py-32 px-6 bg-[#0a1d0b] relative overflow-hidden">
+        <div class="mesh-container">
+            <div class="mesh-blob blob-gold w-[600px] h-[600px] -top-80 -left-60 opacity-10"></div>
+            <div class="mesh-blob blob-forest w-[500px] h-[500px] -bottom-40 -right-40 opacity-20"
+                style="animation-delay: -5s;"></div>
+        </div>
+
+        <div class="max-w-6xl mx-auto relative z-10">
+            <div data-reveal class="flex justify-center mb-6">
+                <span
+                    class="px-4 py-1.5 rounded-full bg-white/5 border border-white/10 text-white/40 text-[10px] font-bold uppercase tracking-[0.2em] backdrop-blur-md">
+                    L'ingénierie du kit
+                </span>
+            </div>
+
+            <h2 data-reveal class="font-heading text-white text-center mb-20"
+                style="font-size:clamp(2.5rem,6vw,4.5rem);font-weight:800;letter-spacing:-0.04em;">
+                Un système complet,<br><span class="text-white/40">prêt à l'emploi.</span>
+            </h2>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Module 01 -->
+                <div data-reveal class="module-card bg-white/5 group flex flex-col items-center text-center">
+                    <div class="p-6 pb-2">
+                        <div class="text-[10px] font-black text-gold uppercase tracking-[0.2em] mb-2 opacity-60">Module
+                            01</div>
+                        <h3 class="font-heading font-bold text-white text-xl leading-tight">Guide "Recette
+                            Thérapeutique"</h3>
+                    </div>
+                    <div class="module-thumb my-3">
+                        <div class="module-glow"></div>
+                        <div
+                            class="relative z-10 w-20 h-20 mx-auto rounded-2xl bg-white/5 border border-white/10 backdrop-blur-xl flex items-center justify-center text-gold text-3xl shadow-2xl transition-all duration-500 group-hover:scale-110 group-hover:rotate-6">
+                            📘
+                        </div>
+                    </div>
+                    <div class="p-6 pt-2 text-white/40 text-xs leading-relaxed">
+                        Sachez exactement quoi mettre dans votre assiette : transformez chaque repas en acte de
+                        guérison.
+                    </div>
+                </div>
+
+                <!-- Module 02 -->
+                <div data-reveal class="module-card bg-white/5 group flex flex-col items-center text-center">
+                    <div class="p-6 pb-2">
+                        <div class="text-[10px] font-black text-gold uppercase tracking-[0.2em] mb-2 opacity-60">Module
+                            02</div>
+                        <h3 class="font-heading font-bold text-white text-xl leading-tight">30 Recettes prêtes à
+                            l'emploi</h3>
+                    </div>
+                    <div class="module-thumb my-3">
+                        <div class="module-glow"></div>
+                        <div
+                            class="relative z-10 w-20 h-20 mx-auto rounded-2xl bg-white/5 border border-white/10 backdrop-blur-xl flex items-center justify-center text-gold text-3xl shadow-2xl transition-transform duration-500 group-hover:scale-110 group-hover:-rotate-3">
+                            📋
+                        </div>
+                    </div>
+                    <div class="p-6 pt-2 text-white/40 text-xs leading-relaxed">
+                        30 repas concrets, construits selon la règle 50/25/25 : chaque bouchée travaille pour vous.
+                    </div>
+                </div>
+
+                <!-- Module 03 -->
+                <div data-reveal class="module-card bg-white/5 group flex flex-col items-center text-center">
+                    <div class="p-6 pb-2">
+                        <div class="text-[10px] font-black text-gold uppercase tracking-[0.2em] mb-2 opacity-60">Module
+                            03</div>
+                        <h3 class="font-heading font-bold text-white text-xl leading-tight">Protocole "Rythmes Bio"</h3>
+                    </div>
+                    <div class="module-thumb my-3">
+                        <div class="module-glow"></div>
+                        <div
+                            class="relative z-10 w-20 h-20 mx-auto rounded-2xl bg-white/5 border border-white/10 backdrop-blur-xl flex items-center justify-center text-gold text-3xl shadow-2xl transition-transform duration-500 group-hover:scale-110 group-hover:rotate-3">
+                            ⏲️
+                        </div>
+                    </div>
+                    <div class="p-6 pt-2 text-white/40 text-xs leading-relaxed">
+                        Alignez votre alimentation sur vos cycles naturels pour une glycémie stable sans forcer.
+                    </div>
+                </div>
+
+                <!-- Module 04 -->
+                <div data-reveal class="module-card bg-white/5 group flex flex-col items-center text-center">
+                    <div class="p-6 pb-2">
+                        <div class="text-[10px] font-black text-gold uppercase tracking-[0.2em] mb-2 opacity-60">Module
+                            04</div>
+                        <h3 class="font-heading font-bold text-white text-xl leading-tight">Plan Pratique<br>63 Jours
+                        </h3>
+                    </div>
+                    <div class="module-thumb my-3">
+                        <div class="module-glow"></div>
+                        <div
+                            class="relative z-10 w-20 h-20 mx-auto rounded-2xl bg-white/5 border border-white/10 backdrop-blur-xl flex items-center justify-center text-gold text-3xl shadow-2xl transition-transform duration-500 group-hover:scale-110 group-hover:-rotate-3">
+                            📅
+                        </div>
+                    </div>
+                    <div class="p-6 pt-2 text-white/40 text-xs leading-relaxed">
+                        Un programme progressif pour fixer vos résultats durablement et transformer votre vie.
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div data-reveal class="mt-16 flex justify-center">
+            <a href="#commande" class="btn-expert btn-gold btn-pulse">
+                Je veux mon guide maintenant
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <path d="M5 12h14M12 5l7 7-7 7" />
+                </svg>
+            </a>
+        </div>
+    </section>
+
+
+    </div>
+    </section>
+
+    <!-- ════════════════════════════════════════════
+     PREUVE SOCIALE
+════════════════════════════════════════════ -->
+    <section id="temoignages" class="py-32 px-6 bg-white overflow-hidden">
+        <div class="max-w-3xl mx-auto relative">
+            <div data-reveal class="flex justify-center mb-2">
+                <span class="section-tag">Témoignages</span>
+            </div>
+            <h2 data-reveal class="font-heading text-slate-900 text-center mb-16"
+                style="font-size:clamp(2.5rem,6vw,4rem);font-weight:800;letter-spacing:-0.05em;">
+                Ils ont repris<br><span class="text-forest/20">le contrôle.</span>
+            </h2>
+            <div
+                class="absolute -left-20 top-20 text-[15rem] leading-none font-black text-slate-100 select-none opacity-50">
+                “</div>
+            <div data-reveal
+                class="relative z-10 p-12 rounded-[40px] bg-cream border border-forest/5 shadow-2xl shadow-forest/10">
+                <blockquote class="font-heading text-slate-900 mb-8"
+                    style="font-size:clamp(1.25rem,3vw,1.75rem);line-height:1.4;font-weight:600;">
+                    "Diabétique depuis 11 ans, j'ai testé beaucoup de choses depuis 2015. C'est cette méthode qui m'a
+                    enfin permis de stabiliser ma glycémie et de revoir mon traitement avec mon médecin."
+                </blockquote>
+                <div class="flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-full bg-forest flex items-center justify-center text-white font-bold">
+                        M</div>
+                    <div>
+                        <p class="font-bold text-slate-900">Michella Andria</p>
+                        <p class="text-xs text-slate-900/40 uppercase tracking-widest font-bold">Témoignage Vérifié</p>
+                    </div>
+                </div>
+            </div>
+
+            <div data-reveal class="mt-16 flex justify-center">
+                <a href="#commande" class="btn-expert btn-pulse">
+                    Je veux mon guide maintenant
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2.5">
+                        <path d="M5 12h14M12 5l7 7-7 7" />
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ════════════════════════════════════════════
+     POUR QUI
+════════════════════════════════════════════ -->
+    <section id="solution" class="py-32 px-6 bg-cream border-t border-forest/5">
+        <div class="max-w-4xl mx-auto">
+            <div data-reveal class="flex justify-center mb-2">
+                <span class="section-tag">Compatibilité</span>
+            </div>
+            <h2 data-reveal class="font-heading text-slate-900 text-center mb-16"
+                style="font-size:clamp(2rem,6vw,4rem);font-weight:800;">
+                Ce kit est-il fait<br><span class="text-forest/30">pour vous ?</span>
+            </h2>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                <div data-reveal class="bg-white p-10 rounded-[32px] border border-forest/10 shadow-xl shadow-forest/5">
+                    <h3 class="font-heading font-bold text-forest text-xl mb-8 flex items-center gap-3">
+                        <span
+                            class="w-8 h-8 rounded-full bg-forest/10 flex items-center justify-center text-sm">✓</span>
+                        C'est idéal si...
+                    </h3>
+                    <ul class="space-y-4">
+                        <li class="flex gap-4 text-slate-900/60 leading-relaxed font-medium">
+                            <span class="text-forest mt-1">✦</span>
+                            Vous êtes diabétique de type 2 et cherchez une solution durable.
+                        </li>
+                        <li class="flex gap-4 text-slate-900/60 leading-relaxed font-medium">
+                            <span class="text-forest mt-1">✦</span>
+                            Votre glycémie stagne malgré vos efforts alimentaires actuels.
+                        </li>
+                        <li class="flex gap-4 text-slate-900/60 leading-relaxed font-medium">
+                            <span class="text-forest mt-1">✦</span>
+                            Vous privilégiez les approches naturelles et scientifiques.
+                        </li>
+                    </ul>
+                </div>
+
+                <div data-reveal
+                    class="bg-slate-900 p-10 rounded-[32px] border border-white/5 shadow-2xl shadow-slate-900/20">
+                    <h3 class="font-heading font-bold text-white text-xl mb-8 flex items-center gap-3">
+                        <span class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center text-sm">✕</span>
+                        Pas pour vous si...
+                    </h3>
+                    <ul class="space-y-4">
+                        <li class="flex gap-4 text-white/40 leading-relaxed">
+                            <span class="text-white/20 mt-1">✦</span>
+                            Vous cherchez une pilule magique sans aucun changement d'habitude.
+                        </li>
+                        <li class="flex gap-4 text-white/40 leading-relaxed">
+                            <span class="text-white/20 mt-1">✦</span>
+                            Vous n'êtes pas prêt(e) à tester une nouvelle approche pour votre santé.
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div data-reveal class="mt-16 flex justify-center">
+                <a href="#commande" class="btn-expert btn-pulse">
+                    Je veux mon guide maintenant
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2.5">
+                        <path d="M5 12h14M12 5l7 7-7 7" />
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ════════════════════════════════════════════
+     FAQ
+════════════════════════════════════════════ -->
+    <section id="faq" class="py-32 px-6 bg-[#0a1d0b] overflow-hidden relative border-t border-white/5">
+        <div class="max-w-4xl mx-auto relative z-10">
+            <div class="text-center mb-16">
+                <div data-reveal class="mb-4 flex justify-center">
+                    <span
+                        class="px-3 py-1 bg-white/5 border border-white/10 text-white/40 text-[10px] uppercase font-bold tracking-widest rounded-full">FAQ</span>
+                </div>
+                <h2 data-reveal class="font-heading text-white mb-6"
+                    style="font-size:clamp(2rem,4vw,3rem);font-weight:800;letter-spacing:-0.04em;">
+                    Tout ce que vous vous posez comme question.
+                </h2>
+            </div>
+
+            <div class="space-y-4" data-reveal>
+                <!-- Q1 -->
+                <div
+                    class="faq-box rounded-[20px] bg-white/5 border border-white/5 overflow-hidden transition-all duration-300">
+                    <button class="faq-question w-full flex items-center justify-between text-left p-6 md:p-8 group"
+                        onclick="toggleFAQ(this)">
+                        <span
+                            class="font-heading font-bold text-white text-lg group-hover:text-gold transition-colors">Faut-il
+                            arrêter ses médicaments en commençant ce kit ?</span>
+                        <div
+                            class="w-8 h-8 rounded-full bg-gold flex flex-shrink-0 items-center justify-center text-[#0a1d0b] transition-opacity duration-300 pointer-events-none shadow-[0_0_15px_rgba(212,175,55,0.5)]">
+                            <svg class="plus-icon" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="3">
+                                <path d="M12 5v14M5 12h14" />
+                            </svg>
+                            <svg class="minus-icon hidden absolute" width="14" height="14" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="3">
+                                <path d="M5 12h14" />
+                            </svg>
+                        </div>
+                    </button>
+                    <div class="faq-answer px-6 md:px-8 pb-8 pt-4 bg-white hidden">
+                        <p class="text-slate-900 leading-relaxed text-sm font-medium">Non. Ce kit se combine avec votre
+                            traitement actuel — il ne le remplace pas. L'objectif est de stabiliser votre glycémie
+                            naturellement jusqu'à ce que votre médecin puisse éventuellement réduire le dosage.</p>
+                    </div>
+                </div>
+
+                <!-- Q2 -->
+                <div
+                    class="faq-box rounded-[20px] bg-white/5 border border-white/5 overflow-hidden transition-all duration-300">
+                    <button class="faq-question w-full flex items-center justify-between text-left p-6 md:p-8 group"
+                        onclick="toggleFAQ(this)">
+                        <span
+                            class="font-heading font-bold text-white text-lg group-hover:text-gold transition-colors">Est-ce
+                            que ça fonctionne sans faire de sport ?</span>
+                        <div
+                            class="w-8 h-8 rounded-full bg-gold flex flex-shrink-0 items-center justify-center text-[#0a1d0b] transition-opacity duration-300 pointer-events-none shadow-[0_0_15px_rgba(212,175,55,0.5)]">
+                            <svg class="plus-icon" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="3">
+                                <path d="M12 5v14M5 12h14" />
+                            </svg>
+                            <svg class="minus-icon hidden absolute" width="14" height="14" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="3">
+                                <path d="M5 12h14" />
+                            </svg>
+                        </div>
+                    </button>
+                    <div class="faq-answer px-6 md:px-8 pb-8 pt-4 bg-white hidden">
+                        <p class="text-slate-900 leading-relaxed text-sm font-medium">Oui. L'alimentation thérapeutique
+                            agit directement sur le cycle naturel du corps. Aucune activité physique n'est requise pour
+                            voir des résultats sur la glycémie.</p>
+                    </div>
+                </div>
+
+                <!-- Q3 -->
+                <div
+                    class="faq-box rounded-[20px] bg-white/5 border border-white/5 overflow-hidden transition-all duration-300">
+                    <button class="faq-question w-full flex items-center justify-between text-left p-6 md:p-8 group"
+                        onclick="toggleFAQ(this)">
+                        <span
+                            class="font-heading font-bold text-white text-lg group-hover:text-gold transition-colors">En
+                            combien de temps voit-on des résultats ?</span>
+                        <div
+                            class="w-8 h-8 rounded-full bg-gold flex flex-shrink-0 items-center justify-center text-[#0a1d0b] transition-opacity duration-300 pointer-events-none shadow-[0_0_15px_rgba(212,175,55,0.5)]">
+                            <svg class="plus-icon" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="3">
+                                <path d="M12 5v14M5 12h14" />
+                            </svg>
+                            <svg class="minus-icon hidden absolute" width="14" height="14" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="3">
+                                <path d="M5 12h14" />
+                            </svg>
+                        </div>
+                    </button>
+                    <div class="faq-answer px-6 md:px-8 pb-8 pt-4 bg-white hidden">
+                        <p class="text-slate-900 leading-relaxed text-sm font-medium">La majorité des personnes
+                            observent une variation sur le glucomètre dès la première semaine. Les résultats varient
+                            selon l'organisme, mais la méthode reste la même pour tous.</p>
+                    </div>
+                </div>
+
+                <!-- Q4 -->
+                <div
+                    class="faq-box rounded-[20px] bg-white/5 border border-white/5 overflow-hidden transition-all duration-300">
+                    <button class="faq-question w-full flex items-center justify-between text-left p-6 md:p-8 group"
+                        onclick="toggleFAQ(this)">
+                        <span
+                            class="font-heading font-bold text-white text-lg group-hover:text-gold transition-colors">Les
+                            aliments du kit sont-ils faciles à trouver à Madagascar ?</span>
+                        <div
+                            class="w-8 h-8 rounded-full bg-gold flex flex-shrink-0 items-center justify-center text-[#0a1d0b] transition-opacity duration-300 pointer-events-none shadow-[0_0_15px_rgba(212,175,55,0.5)]">
+                            <svg class="plus-icon" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="3">
+                                <path d="M12 5v14M5 12h14" />
+                            </svg>
+                            <svg class="minus-icon hidden absolute" width="14" height="14" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="3">
+                                <path d="M5 12h14" />
+                            </svg>
+                        </div>
+                    </button>
+                    <div class="faq-answer px-6 md:px-8 pb-8 pt-4 bg-white hidden">
+                        <p class="text-slate-900 leading-relaxed text-sm font-medium">Tout ce qui est dans le PDF se
+                            trouve localement. Pas d'importation, pas de produits spéciaux — des aliments du quotidien,
+                            utilisés différemment.</p>
+                    </div>
+                </div>
+
+                <!-- Q5 -->
+                <div
+                    class="faq-box rounded-[20px] bg-white/5 border border-white/5 overflow-hidden transition-all duration-300">
+                    <button class="faq-question w-full flex items-center justify-between text-left p-6 md:p-8 group"
+                        onclick="toggleFAQ(this)">
+                        <span
+                            class="font-heading font-bold text-white text-lg group-hover:text-gold transition-colors">Comment
+                            est-ce que je reçois le kit ?</span>
+                        <div
+                            class="w-8 h-8 rounded-full bg-gold flex flex-shrink-0 items-center justify-center text-[#0a1d0b] transition-opacity duration-300 pointer-events-none shadow-[0_0_15px_rgba(212,175,55,0.5)]">
+                            <svg class="plus-icon" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="3">
+                                <path d="M12 5v14M5 12h14" />
+                            </svg>
+                            <svg class="minus-icon hidden absolute" width="14" height="14" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="3">
+                                <path d="M5 12h14" />
+                            </svg>
+                        </div>
+                    </button>
+                    <div class="faq-answer px-6 md:px-8 pb-8 pt-4 bg-white hidden">
+                        <p class="text-slate-900 leading-relaxed text-sm font-medium">Dès que votre paiement est
+                            confirmé via WhatsApp, vous recevez immédiatement votre accès au kit complet en format PDF,
+                            directement sur votre téléphone.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ════════════════════════════════════════════
+     PRICING
+════════════════════════════════════════════ -->
+    <section id="commande" class="py-32 bg-[#0a1d0b] relative overflow-hidden">
+        <div class="mesh-container">
+            <div
+                class="mesh-blob blob-gold w-[800px] h-[800px] top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 opacity-10">
+            </div>
+        </div>
+
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="max-w-4xl mx-auto text-center mb-12">
+                <h2 data-reveal class="font-heading text-white mb-4"
+                    style="font-size:clamp(2.5rem,5vw,4rem);font-weight:800;letter-spacing:-0.04em;">Payez une fois -
+                    Accès Complet</h2>
+                <p data-reveal class="text-white/40 text-lg md:text-xl font-medium">Obtenez un accès complet au kit et à
+                    toutes les futures mises à jour pour un seul prix.</p>
+            </div>
+
+            <div class="max-w-2xl mx-auto">
+                <div data-reveal class="relative group">
+                    <div
+                        class="absolute -inset-1 bg-gradient-to-r from-forest via-gold to-forest rounded-[40px] blur-xl opacity-20 group-hover:opacity-40 transition duration-1000">
+                    </div>
+
+                    <div
+                        class="relative bg-white/5 border border-white/10 rounded-[40px] backdrop-blur-2xl overflow-hidden p-8 md:p-12">
+                        <div class="absolute top-0 right-0 w-64 h-64 bg-gold/10 rounded-full blur-[80px]"></div>
+
+                        <div class="relative z-10 text-center">
+                            <div
+                                class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 mb-8 mx-auto">
+                                <div class="w-2 h-2 rounded-full bg-gold animate-pulse"></div>
+                                <span class="text-[10px] font-bold text-white/60 uppercase tracking-widest">Offre
+                                    Spéciale</span>
+                            </div>
+
+                            <h3 class="font-heading text-white text-3xl font-bold mb-8">Kit Alimentation Thérapeutique
+                            </h3>
+
+                            <ul class="space-y-4 mb-10 max-w-sm mx-auto text-left flex flex-col items-start pl-8">
+                                <li class="flex items-center gap-4 text-white/60 font-medium">
+                                    <div
+                                        class="w-6 h-6 rounded-full bg-gold/10 border border-gold/20 flex items-center justify-center flex-shrink-0 text-gold text-xs">
+                                        ✓</div>
+                                    Le Guide "Recette Thérapeutique"
+                                </li>
+                                <li class="flex items-center gap-4 text-white/60 font-medium">
+                                    <div
+                                        class="w-6 h-6 rounded-full bg-gold/10 border border-gold/20 flex items-center justify-center flex-shrink-0 text-gold text-xs">
+                                        ✓</div>
+                                    30 Recettes prêtes à l'emploi
+                                </li>
+                                <li class="flex items-center gap-4 text-white/60 font-medium">
+                                    <div
+                                        class="w-6 h-6 rounded-full bg-gold/10 border border-gold/20 flex items-center justify-center flex-shrink-0 text-gold text-xs">
+                                        ✓</div>
+                                    Le Protocole "Rythmes Biologiques"
+                                </li>
+                                <li class="flex items-center gap-4 text-white/60 font-medium">
+                                    <div
+                                        class="w-6 h-6 rounded-full bg-gold/10 border border-gold/20 flex items-center justify-center flex-shrink-0 text-gold text-xs">
+                                        ✓</div>
+                                    Le plan pratique de 63 jours
+                                </li>
+                            </ul>
+
+                            <div class="pt-8 mb-8 border-t border-white/10 flex flex-col items-center">
+                                <div class="text-[11px] font-black text-white/30 uppercase tracking-[0.2em] mb-2">Prix
+                                    d'accès</div>
+                                <div class="flex items-end gap-4 justify-center">
+                                    <span class="text-7xl font-heading font-black text-white tracking-tighter">27<span
+                                            class="text-2xl font-bold text-white/40 ml-2">€</span></span>
+                                    <span class="text-white/20 line-through text-2xl font-bold mb-2">97 €</span>
+                                </div>
+                            </div>
+
+                            <a href="https://wa.me/261336429815?text=je%20veux%20acceder%20au%20Kit%20alimentation%20therapeutique%20maintenant"
+                                class="btn-expert w-full inline-flex justify-center bg-gold text-[#0B0F13] hover:bg-white py-5 px-8 border-none rounded-[16px] font-bold text-lg shadow-[0_0_30px_rgba(212,175,55,0.3)] hover:shadow-[0_0_50px_rgba(255,255,255,0.5)] transition-all duration-300">
+                                Commander via WhatsApp
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" class="ml-2">
+                                    <path
+                                        d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.414 0 .015 5.398.01 12.038c0 2.123.553 4.197 1.603 6.04L0 24l6.104-1.602a11.84 11.84 0 005.937 1.598h.005c6.64 0 12.039-5.399 12.044-12.04.002-3.217-1.248-6.242-3.518-8.514" />
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+    <!-- ════════════════════════════════════════════
+     FOOTER
+════════════════════════════════════════════ -->
+    <footer class="py-20 px-6 bg-[#040905] text-white/30 border-t border-white/5">
+        <div class="max-w-4xl mx-auto text-center">
+            <h2 class="font-heading text-white/80 font-bold mb-8 text-xl">Kit Alimentation Thérapeutique</h2>
+            <p class="text-[10px] max-w-2xl mx-auto leading-relaxed opacity-40 mb-12">
+                AVERTISSEMENT : Ce programme est un accompagnement nutritionnel. Il ne remplace en aucun cas un
+                diagnostic ou un traitement médical. Consultez toujours votre médecin avant de modifier votre prise de
+                médicaments.
+            </p>
+            <div class="flex flex-col items-center gap-4">
+                <div class="w-8 h-px bg-white/10"></div>
+                <p class="text-[9px] tracking-[0.3em] uppercase">&copy; 2026 · All Rights Reserved · Expert Design</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // ── Cursor ──────────────────────────────────────────────────────────
+        const dot = document.getElementById('cursorDot');
+        const ring = document.getElementById('cursorRing');
+        let mx = 0, my = 0, rx = 0, ry = 0;
+        document.addEventListener('mousemove', e => {
+            mx = e.clientX; my = e.clientY;
+            dot.style.left = mx + 'px'; dot.style.top = my + 'px';
+        });
+        function animRing() {
+            rx += (mx - rx) * 0.12; ry += (my - ry) * 0.12;
+            ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
+            requestAnimationFrame(animRing);
+        }
+        animRing();
+        document.querySelectorAll('a,button,[onclick]').forEach(el => {
+            el.addEventListener('mouseenter', () => {
+                ring.style.width = '60px';
+                ring.style.height = '60px';
+                ring.style.borderColor = 'var(--gold)';
+                ring.style.backgroundColor = 'rgba(200,169,110,0.1)';
+            });
+            el.addEventListener('mouseleave', () => {
+                ring.style.width = '32px';
+                ring.style.height = '32px';
+                ring.style.borderColor = 'rgba(255,255,255,0.3)';
+                ring.style.backgroundColor = 'transparent';
+            });
+        });
+
+        // ── Scroll Reveal ────────────────────────────────────────────────────
+        const reveals = document.querySelectorAll('[data-reveal]');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('revealed');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+        reveals.forEach(el => observer.observe(el));
+
+        // ── FAQ ──────────────────────────────────────────────────────────────
+        function toggleFAQ(btn) {
+            const box = btn.closest('.faq-box');
+            const isOpen = box.classList.contains('open');
+
+            // Close all others
+            document.querySelectorAll('.faq-box').forEach(b => {
+                b.classList.remove('open');
+                b.querySelector('.faq-answer').classList.add('hidden');
+                b.querySelector('.plus-icon').classList.remove('hidden');
+                b.querySelector('.minus-icon').classList.add('hidden');
+            });
+
+            if (!isOpen) {
+                box.classList.add('open');
+                box.querySelector('.faq-answer').classList.remove('hidden');
+                box.querySelector('.plus-icon').classList.add('hidden');
+                box.querySelector('.minus-icon').classList.remove('hidden');
+            }
+        }
+
+        // ── Scroll Progress ──────────────────────────────────────────────────
+        window.addEventListener('scroll', () => {
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            document.getElementById("scrollProgress").style.width = scrolled + "%";
+        });
+
+        // ── Form & WhatsApp ──────────────────────────────────────────────────
+        const orderForm = document.getElementById('orderForm');
+        if (orderForm) {
+            orderForm.addEventListener('submit', function (e) {
+                e.preventDefault();
+
+                const nom = document.getElementById('nom').value.trim();
+                const ville = document.getElementById('ville').value.trim();
+                const tel = document.getElementById('tel').value.trim();
+
+                if (!nom || !ville || !tel) {
+                    alert('Veuillez remplir tous les champs.');
+                    return;
+                }
+
+                const message = encodeURIComponent(
+                    `Bonjour ! Je souhaite commander le Kit Alimentation Thérapeutique 🌿\n\n` +
+                    `👤 Nom : ${nom}\n` +
+                    `📍 Ville/Pays : ${ville}\n` +
+                    `📱 WhatsApp : ${tel}\n\n` +
+                    `� Offre : 5.000 FCFA\n` +
+                    `🚀 Je souhaite recevoir mes accès.`
+                );
+
+                window.open(`https://wa.me/2250102030405?text=${message}`, '_blank');
+            });
+        }
+    </script>
+</body>
+
+</html>
